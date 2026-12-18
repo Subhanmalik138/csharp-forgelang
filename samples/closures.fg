@@ -1,0 +1,23 @@
+// Closures capture variables, not values: each counter owns its count,
+// and loop iterations each capture a fresh binding.
+fn makeCounter(start) {
+  let count = start;
+  return {
+    inc: fn() { count += 1; return count; },
+    get: fn() { return count; }
+  };
+}
+
+let a = makeCounter(0);
+let b = makeCounter(100);
+a["inc"]();
+a["inc"]();
+b["inc"]();
+print("a =", a["get"](), " b =", b["get"]());
+
+let adders = [];
+for (let i = 0; i < 3; i += 1) {
+  let offset = i * 10;
+  push(adders, fn(x) { return x + offset; });
+}
+print(adders[0](1), adders[1](1), adders[2](1)); // 1 11 21

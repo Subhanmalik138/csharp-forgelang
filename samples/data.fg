@@ -1,0 +1,19 @@
+// Arrays and maps: group words by first letter, then report.
+let words = ["apple", "avocado", "banana", "blueberry", "cherry", "coconut", "date"];
+let groups = {};
+
+for (let i = 0; i < len(words); i += 1) {
+  let word = words[i];
+  let letter = word[0];
+  if (!has(groups, letter)) groups[letter] = [];
+  push(groups[letter], word);
+}
+
+let letters = keys(groups);
+for (let i = 0; i < len(letters); i += 1) {
+  let letter = letters[i];
+  print("${letter}: ${groups[letter]} (${len(groups[letter])})");
+}
+
+print("last word:", words[-1]);
+print("reversed pair:", [words[-1], words[0]]);
